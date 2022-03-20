@@ -11,19 +11,20 @@ const data = await api.get('/user');
 const data = await api.post('/user', {
   userId: 'tesseract',
   userName: '임준홍',
-  nickname: 'wanna_react',
+  nickname: 'wannareact',
   phone: '010-1234-5678',
   email: 'react@gamil.com'
 });
 ```
 api 함수 내부에서 axios를 사용하고 있습니다.
+<br></br>
 
-
+※ 대부분의 Response의 data에는 createdAt, updatedAt가 포함되어 있으며, 아래 명세에서는 생략하였습니다.
 
 # 1. 회원 정보
 ## [GET] /user
 모든 회원 정보 조회
-### Respond
+### Response
 ```js
 {
   success: Boolean,
@@ -41,4 +42,86 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 
 ## [POST] /user
 회원 정보 등록
-### Request
+### Request Body
+```js
+{
+  userId: String, // 4 ~ 16자, 숫자 또는 알파벳 소문자
+  userName: String, // 2 ~ 8자, 한글
+  nickname: String, // 2 ~ 8자, 숫자 또는 알파벳 또는 한글
+  phone: String, // 휴대전화 번호 형식
+  email: String, // 이메일 형식
+}
+```
+### Response
+```js
+{
+  success: Boolean
+}
+```
+
+## [GET] /user/:id
+회원ID(ObjectId)로 특정 회원 정보 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    userId: String,
+    userName: String,
+    nickname: String,
+    phone: String,
+    email: String,
+    reviews: [
+      {
+        _id: ObjectId,
+        productId: ObjectId,
+        userId: ObjectId,
+        rating: Number,
+        content: String
+      },
+      // ...
+    ]
+  }
+}
+```
+
+## [PUT] /user/:id
+회원ID로 특정 회원 정보 수정
+### Request Body
+```js
+// 프로퍼티 일부를 생략해도 무방함
+{
+  userName: String,
+  nickname: String,
+  phone: String,
+  email: String,
+}
+```
+### Response
+```js
+{
+  success: Boolean
+}
+```
+
+## [DELETE] /user/:id
+회원ID로 특정 회원 정보 삭제
+### Response
+```js
+{
+  success: Boolean
+}
+```
+
+## [GET] /user/id?email=email
+이메일로 아이디 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: {
+    userId: String
+  }
+}
+```
