@@ -17,9 +17,9 @@ const data = await api.post('/user', {
 });
 ```
 api 함수 내부에서 axios를 사용하고 있습니다.
-<br></br>
 
 ※ 대부분의 Response의 data에는 createdAt, updatedAt가 포함되어 있으며, 아래 명세에서는 생략하였습니다.
+<br></br>
 
 # 1. 회원 정보
 ## [GET] /user
@@ -126,4 +126,38 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 }
 ```
 
-계속 작성중...
+# 2. 상품 정보
+## [GET] /product
+모든 상품 정보 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    productName: String,
+    price: Number,
+    discount: String,
+    stock: Number,
+    reviews: ObjectId[]
+  }
+}
+```
+
+## [POST] /product
+상품 정보 등록
+### Request Body
+```js
+{
+  productName: String,
+  price: Number,
+  discount: String, // 0 이상의 정수 또는 100 이하 정수% ex) 1000, 3000, 10%, 15%
+  stock: Number,
+}
+```
+### Response
+```js
+{
+  success: Boolean
+}
+```
