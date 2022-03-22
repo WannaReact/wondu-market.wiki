@@ -16,6 +16,15 @@ const data = await api.post('/user', {
   email: 'react@gamil.com'
 });
 ```
+```js
+const data = await api.put('/user/6236dea599406ec647d1819d', {
+  userName: '홍준임',
+  nickname: 'wannavue'
+});
+```
+```js
+const data = await api.delete('/user/6236dea599406ec647d1819d');
+```
 api 함수 내부에서 axios를 사용하고 있습니다.
 
 ※ 대부분의 Response의 data에는 createdAt, updatedAt가 포함되어 있으며, 아래 명세에서는 생략하였습니다.
