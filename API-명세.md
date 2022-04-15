@@ -137,7 +137,7 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ```
 
 ## [GET] /user/unique?id=아이디
-이메일로 아이디 조회
+아이디 중복 여부 조회
 ### Response
 ```js
 {
