@@ -124,7 +124,7 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 }
 ```
 
-## [GET] /user/id?email=email
+## [GET] /user/id?email=이메일
 이메일로 아이디 조회
 ### Response
 ```js
@@ -135,6 +135,19 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   }
 }
 ```
+
+## [GET] /user/unique?id=아이디
+이메일로 아이디 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: {
+    isUnique: Boolean
+  }
+}
+```
+
 <br></br>
 
 # 2. 상품 정보
