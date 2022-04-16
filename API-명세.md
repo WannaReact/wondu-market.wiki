@@ -2,7 +2,7 @@
 api 호출은 utils/api.ts에서 유틸 함수를 불러와서 사용하면 됩니다.
 
 ```js
-import api from 'utils/api';
+import api from '@utils/api';
 ```
 ```js
 const data = await api.get('/user');
