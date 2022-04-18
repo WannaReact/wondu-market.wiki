@@ -29,7 +29,7 @@ const data = await api.delete('/user/6236dea599406ec647d1819d');
 // delete 요청에 body를 실어보내야 하는 경우에는 아래와 같은 문법으로 작성하여야 합니다.
 const data = await api.delete(
   '/cart/6236dea599406ec647d1819d',
-  { data: '6236dea599406ec647d1819f' }
+  { data: { id: '6236dea599406ec647d1819f' } }
 );
 ```
 api 함수 내부에서 axios를 사용하고 있습니다.
