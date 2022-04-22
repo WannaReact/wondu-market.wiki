@@ -34,7 +34,9 @@ const data = await api.delete(
 ```
 api 함수 내부에서 axios를 사용하고 있습니다.
 
-※ 대부분의 Response의 data에는 createdAt, updatedAt가 포함되어 있으며, 아래 명세에서는 생략하였습니다.
+※ 페이지네이션은 page(현재 페이지)와 limit(한 페이지당 불러올 데이터 개수)를 쿼리로 넣어서 구현하시면 됩니다. page와 limit는 둘 다 생략이 가능하며, page의 기본값은 1이고 limit의 기본값은 10입니다.
+
+※ 페이지네이션 쿼리가 있는 명세의 경우에는 목록을 createdAt을 기준으로 내림차순으로 정렬하여 가져옵니다.
 
 <br></br>
 
@@ -45,28 +47,24 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ```js
 {
   success: Boolean,
-  data: {
-    _id: ObjectId,
-    userId: String,
-    password: String,
-    userName: String,
-    nickname: String,
-    phone: String,
-    email: String,
-    image: String,
-    money: Number,
-    cart: [
-      {
-        _id: ObjectId,
-        product: Objectid,
-        count: Number
-      }
-    ],
-    orders: ObjectId[],
-    reviews: ObjectId[],
-    inquiries: ObjectId[],
-    wishList: ObjectId[]
-  }
+  data: [
+    {
+      _id: ObjectId,
+      userId: String,
+      password: String,
+      userName: String,
+      nickname: String,
+      phone: String,
+      email: String,
+      address: {
+        postalCode: Number,
+        address1: String,
+        address2: String
+      },
+      image: String,
+      money: Number
+    }
+  ]
 }
 ```
 
@@ -75,12 +73,12 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Request Body
 ```js
 {
-  userId: String, // 4 ~ 16자, 숫자 또는 알파벳 소문자
-  password: String,
-  userName: String, // 2 ~ 8자, 한글
-  nickname: String, // 2 ~ 8자, 숫자 또는 알파벳 또는 한글
-  phone: String, // 휴대전화 번호 형식
-  email: String, // 이메일 형식
+  userId: String, // [필수] [유일] 4 ~ 16자, 숫자 또는 알파벳 소문자
+  password: String, // [필수]
+  userName: String, // [필수] 2 ~ 8자, 한글
+  nickname: String, // [필수] [유일] 2 ~ 8자, 숫자 또는 알파벳 또는 한글
+  phone: String, // [필수] 휴대전화 번호 형식
+  email: String, // [필수] [유일] 이메일 형식
 }
 ```
 ### Response
@@ -90,24 +88,17 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   data: {
     _id: ObjectId,
     userId: String,
-    password: String,
     userName: String,
     nickname: String,
     phone: String,
     email: String,
+    address: {
+      postalCode: Number,
+      address1: String,
+      address2: String
+    },
     image: String,
-    money: Number,
-    cart: [
-      {
-        _id: ObjectId,
-        product: Objectid,
-        count: Number
-      }
-    ],
-    orders: ObjectId[],
-    reviews: ObjectId[],
-    inquiries: ObjectId[],
-    wishList: ObjectId[]
+    money: Number
   }
 }
 ```
@@ -125,16 +116,14 @@ api 함수 내부에서 axios를 사용하고 있습니다.
     nickname: String,
     phone: String,
     email: String,
-    reviews: [
-      {
-        _id: ObjectId,
-        productId: ObjectId,
-        userId: ObjectId,
-        rating: Number,
-        content: String
-      },
-      // ...
-    ]
+    address: {
+      postalCode: Number,
+      address1: String,
+      address2: String
+    },
+    image: String,
+    money: Number,
+    createdAt: String
   }
 }
 ```
@@ -143,18 +132,40 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 회원ID로 특정 회원 정보 수정
 ### Request Body
 ```js
-// 프로퍼티 일부를 생략해도 무방함
 {
-  userName: String,
-  nickname: String,
-  phone: String,
-  email: String,
+  password: String,
+  userName: String, // 2 ~ 8자, 한글
+  nickname: String, // [유일] 2 ~ 8자, 숫자 또는 알파벳 또는 한글
+  phone: String, // 휴대전화 번호 형식
+  email: String, // [유일] 이메일 형식
+  address: {
+    postalCode: Number,
+    address1: String,
+    address2: String
+  },
+  image: String // .jpg | .jpeg | .png | .gif로 끝나는 문자열
 }
 ```
 ### Response
 ```js
 {
-  success: Boolean
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    userId: String,
+    userName: String,
+    nickname: String,
+    phone: String,
+    email: String,
+    address: {
+      postalCode: Number,
+      address1: String,
+      address2: String
+    },
+    image: String,
+    money: Number,
+    createdAt: String
+  }
 }
 ```
 
@@ -163,7 +174,23 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Response
 ```js
 {
-  success: Boolean
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    userId: String,
+    userName: String,
+    nickname: String,
+    phone: String,
+    email: String,
+    address: {
+      postalCode: Number,
+      address1: String,
+      address2: String
+    },
+    image: String,
+    money: Number,
+    createdAt: String
+  }
 }
 ```
 
@@ -191,6 +218,80 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 }
 ```
 
+## [GET] /user/cart/:id?page=페이지&limit=최대목록개수
+회원ID로 특정 회원의 장바구니 목록 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: [
+    {
+      _id: ObjectId,
+      product: {
+        _id: ObjectId,
+        productName: String,
+        option: String,
+        images: String[],
+        price: Number,
+        deliveryCharge: Number,
+        discountRate: Number,
+        categories: String[]
+      },
+      count: Number
+    }
+  ]
+}
+```
+
+## [GET] /user/review/:id?page=페이지&limit=최대목록개수
+회원ID로 특정 회원이 작성한 리뷰 목록 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: [
+    {
+      _id: ObjectId,
+      product: {
+        _id: ObjectId,
+        productName: String,
+        option: String,
+        images: String[]
+      },
+      rating: Number,
+      content: String,
+      images: String[],
+      createdAt: String
+    }
+  ]
+}
+```
+
+## [GET] /user/order/:id?page=페이지&limit=최대목록개수
+회원ID로 특정 회원의 주문 목록 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: [
+    {
+      _id: ObjectId,
+      orderNumber: Number,
+      status: String,
+      product: {
+        _id: ObjectId,
+        productName: String,
+        option: String,
+        images: String[]
+      },
+      count: Number,
+      cost: Number,
+      createdAt: String
+    }
+  ]
+}
+```
+
 <br></br>
 
 # 2. 상품 정보
@@ -200,17 +301,21 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ```js
 {
   success: Boolean,
-  data: {
-    _id: ObjectId,
-    productName: String,
-    price: Number,
-    discount: String,
-    stock: Number,
-    categories: String[],
-    description: String,
-    reviews: ObjectId[],
-    inquiries: ObjectId[]
-  }
+  data: [
+    {
+      _id: ObjectId,
+      productName: String,
+      option: String,
+      images: String[],
+      price: Number,
+      deliveryCharge: Number,
+      discountRate: Number,
+      stock: Number,
+      categories: String[],
+      description: String,
+      createdAt: String
+    }
+  ]
 }
 ```
 
@@ -219,10 +324,15 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Request Body
 ```js
 {
-  productName: String,
-  price: Number,
-  discount: String, // 0 이상의 정수 또는 100 이하 정수% ex) 1000, 3000, 10%, 15%
-  stock: Number,
+  productName: String, // [필수] [유일] 50자 이하
+  option: String, // [필수] 20자 이하
+  images: String[],
+  price: Number, // [필수] 0 ~ 100,000,000 정수
+  deliveryCharge: Number, // [필수] 0 ~ 99,999 정수
+  discountRate: Number, // [필수] 0 ~ 100 정수
+  stock: Number, // [필수] 0 ~ 100,000,000 정수
+  categories: String[], // [필수] CATEGORY_ENUM 문자열, 1개 이상
+  description: String // [필수] 10 ~ 2000자
 }
 ```
 ### Response
@@ -232,38 +342,63 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   data: {
     _id: ObjectId,
     productName: String,
+    option: String,
+    images: String[],
     price: Number,
-    discount: String,
+    deliveryCharge: Number,
+    discountRate: Number,
     stock: Number,
     categories: String[],
     description: String,
-    reviews: ObjectId[],
-    inquiries: ObjectId[]
+    createdAt: String
   }
 }
 ```
 
-## [GET] /product/:id
+## [GET] /product/:id?page=페이지&limit=최대목록개수
 상품ID로 특정 상품 정보 조회
 ### Response
 ```js
 {
   success: Boolean,
   data: {
+    _id: ObjectId,
     productName: String,
+    option: String,
+    images: String[],
     price: Number,
-    discount: String,
+    deliveryCharge: Number,
+    discountRate: Number,
     stock: Number,
+    categories: String[],
+    description: String,
     reviews: [
       {
         _id: ObjectId,
-        productId: ObjectId,
-        userId: ObjectId,
+        user: {
+          _id: ObjectId,
+          nickname: String,
+          iamge: String
+        },
         rating: Number,
-        content: String
-      },
-      // ...
-    ]
+        content: String,
+        images: String[],
+        createdAt: String
+      }
+    ],
+    inquiries: [
+      {
+        _id: ObjectId,
+        user: {
+          _id: ObjectId,
+          nickname: String,
+          iamge: String
+        },
+        content: String,
+        answer: String
+      }
+    ],
+    createdAt: String
   }
 }
 ```
@@ -273,10 +408,15 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Request Body
 ```js
 {
-  productName: String,
-  price: Number,
-  discount: String,
-  stock: Number,
+  productName: String, // [필수] [유일] 50자 이하
+  option: String, // [필수] 20자 이하
+  images: String[],
+  price: Number, // [필수] 0 ~ 100,000,000 정수
+  deliveryCharge: Number, // [필수] 0 ~ 99,999 정수
+  discountRate: Number, // [필수] 0 ~ 100 정수
+  stock: Number, // [필수] 0 ~ 100,000,000 정수
+  categories: String[], // [필수] CATEGORY_ENUM 문자열, 1개 이상
+  description: String // [필수] 10 ~ 2000자
 }
 ```
 ### Response
@@ -286,13 +426,15 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   data: {
     _id: ObjectId,
     productName: String,
+    option: String,
+    images: String[],
     price: Number,
-    discount: String,
+    deliveryCharge: Number,
+    discountRate: Number,
     stock: Number,
     categories: String[],
     description: String,
-    reviews: ObjectId[],
-    inquiries: ObjectId[]
+    createdAt: String
   }
 }
 ```
@@ -306,13 +448,15 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   data: {
     _id: ObjectId,
     productName: String,
+    option: String,
+    images: String[],
     price: Number,
-    discount: String,
+    deliveryCharge: Number,
+    discountRate: Number,
     stock: Number,
     categories: String[],
     description: String,
-    reviews: ObjectId[],
-    inquiries: ObjectId[]
+    createdAt: String
   }
 }
 ```
@@ -320,20 +464,30 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 <br></br>
 
 # 3. 리뷰 정보
-## [GET] /review
+## [GET] /review?page=페이지&limit=최대목록개수
 모든 리뷰 정보 조회
 ### Response
 ```js
 {
   success: Boolean,
-  data: {
-    _id: ObjectId,
-    productId: ObjectId,
-    userId: ObjectId,
-    rating: Number,
-    content: String,
-    comments: ObjectId[]
-  }
+  data: [
+    {
+      _id: ObjectId,
+      product: {
+        _id: ObjectId,
+        productName: String,
+        option: String,
+        images: String[]
+      },
+      user: {
+        _id: ObjectId,
+        nickname: String
+      },
+      rating: Number,
+      content: String,
+      createdAt: String
+    }
+  ]
 }
 ```
 
@@ -342,16 +496,33 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Request Body
 ```js
 {
-  productId: ObjectId,
-  userId: ObjectId,
-  rating: Number, // 1 ~ 5 정수
-  content: String, // 10 ~ 1000자
+  product: ObjectId, // [필수]
+  user: ObjectId, // [필수]
+  rating: Number, // [필수] 1 ~ 5 정수
+  content: String, // [필수] 10 ~ 1000자
+  images: String[] // .jpg | .jpeg | .png | .gif로 끝나는 문자열
 }
 ```
 ### Response
 ```js
 {
-  success: Boolean
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    product: {
+      _id: ObjectId,
+      productName: String,
+      option: String,
+      images: String[]
+    },
+    user: {
+      _id: ObjectId,
+      nickname: String
+    },
+    rating: Number,
+    content: String,
+    createdAt: String
+  }
 }
 ```
 
@@ -362,19 +533,20 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 {
   success: Boolean,
   data: {
-    productId: ObjectId,
-    userId: ObjectId,
+    _id: ObjectId,
+    product: {
+      _id: ObjectId,
+      productName: String,
+      option: String,
+      images: String[]
+    },
+    user: {
+      _id: ObjectId,
+      nickname: String
+    },
     rating: Number,
     content: String,
-    comments: [
-      {
-        _id: ObjectId,
-        reviewId: ObjectId,
-        userId: ObjectId,
-        content: String
-      },
-      // ...
-    ]
+    createdAt: String
   }
 }
 ```
@@ -384,16 +556,20 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Request Body
 ```js
 {
-  productId: ObjectId,
-  userId: ObjectId,
-  rating: Number,
-  content: String,
+  rating: Number, // 1 ~ 5 정수
+  content: String, // 10 ~ 1000자
+  images: String[] // .jpg | .jpeg | .png | .gif로 끝나는 문자열
 }
 ```
 ### Response
 ```js
 {
-  success: Boolean
+  success: Boolean,
+  data: {
+    rating: Number,
+    content: String,
+    images: String[]
+  }
 }
 ```
 
@@ -406,21 +582,42 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 }
 ```
 
+## [GET] /review/comment/:id?page=페이지&limit=최대목록개수
+리뷰ID로 특정 리뷰에 작성된 댓글 정보 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: [
+    {
+      _id: ObjectId,
+      
+    }
+  ]
+}
+```
+
 <br></br>
 
 # 4. 댓글 정보
-## [GET] /comment
+## [GET] /comment?page=페이지&limit=최대목록개수
 모든 댓글 정보 조회
 ### Response
 ```js
 {
   success: Boolean,
-  data: {
-    _id: ObjectId,
-    reviewId: ObjectId,
-    userId: ObjectId,
-    content: String
-  }
+  data: [
+    {
+      _id: ObjectId,
+      review: ObjectId,
+      user: {
+        _id: ObjectId,
+        nickname: String,
+        image: String
+      },
+      content: String
+    }
+  ]
 }
 ```
 
@@ -429,15 +626,25 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Request Body
 ```js
 {
-  reviewId: ObjectId,
-  userId: ObjectId,
-  content: String // 10 ~ 150자
+  review: Object, // [필수]
+  user: Object, // [필수]
+  content: String // [필수] 10 ~ 150자
 }
 ```
 ### Response
 ```js
 {
-  success: Boolean
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    review: ObjectId,
+    user: {
+      _id: ObjectId,
+      nickname: String,
+      image: String
+    },
+    content: String
+  }
 }
 ```
 
@@ -448,8 +655,13 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 {
   success: Boolean,
   data: {
-    reviewId: ObjectId,
-    userId: ObjectId,
+    _id: ObjectId,
+    review: ObjectId,
+    user: {
+      _id: ObjectId,
+      nickname: String,
+      image: String
+    },
     content: String
   }
 }
@@ -460,15 +672,25 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Request Body
 ```js
 {
-  reviewId: ObjectId,
-  userId: ObjectId,
-  content: String
+  review: ObjectId,
+  user: ObjectId,
+  content: String // 10 ~ 150자
 }
 ```
 ### Response
 ```js
 {
-  success: Boolean
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    review: ObjectId,
+    user: {
+      _id: ObjectId,
+      nickname: String,
+      image: String
+    },
+    content: String
+  }
 }
 ```
 
@@ -477,26 +699,46 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Response
 ```js
 {
-  success: Boolean
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    review: ObjectId,
+    user: {
+      _id: ObjectId,
+      nickname: String,
+      image: String
+    },
+    content: String
+  }
 }
 ```
 
 <br></br>
 
 # 5. 문의 정보
-## [GET] /inquiry
+## [GET] /inquiry?page=페이지&limit=최대목록개수
 모든 문의 정보 조회
 ### Response
 ```js
 {
   success: Boolean,
-  data: {
-    _id: ObjectId,
-    productId: ObjectId,
-    userId: ObjectId,
-    content: String,
-    answer: String
-  }
+  data: [
+    {
+      _id: ObjectId,
+      product: {
+        _id: ObjectId,
+        productName: String,
+        option: String,
+        images: String[]
+      },
+      user: {
+        _id: ObjectId,
+        nickname: String
+      },
+      content: String,
+      answer: String
+    }
+  ]
 }
 ```
 
@@ -505,9 +747,9 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Request Body
 ```js
 {
-  productId: ObjectId,
-  userId: ObjectId,
-  content: String // 10 ~ 500자
+  product: ObjectId, // [필수]
+  user: ObjectId, // [필수]
+  content: String // [필수] 10 ~ 500자
 }
 ```
 ### Response
@@ -516,10 +758,17 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   success: Boolean,
   data: {
     _id: ObjectId,
-    productId: ObjectId,
-    userId: ObjectId,
-    content: String,
-    answer: String
+    product: {
+      _id: ObjectId,
+      productName: String,
+      option: String,
+      images: String[]
+    },
+    user: {
+      _id: ObjectId,
+      nickname: String
+    },
+    content: String
   }
 }
 ```
@@ -621,99 +870,18 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 }
 ```
 
-<br></br>
-
-# 6. 장바구니 목록
-## [GET] /cart/:id
-회원ID로 특정 회원의 장바구니 목록 조회
+## [DELETE] /inquiry/answer/:id
+문의ID로 특정 문의에 답변 삭제
 ### Response
 ```js
 {
   success: Boolean,
   data: {
-    cart: [
-      {
-        _id: ObjectId,
-        product: Objectid,
-        count: Number
-      }
-    ]
-  }
-}
-```
-
-## [POST] /cart/:id
-회원ID로 특정 회원의 장바구니 목록 추가
-### Request Body
-```js
-{
-  product: ObjectId,
-  count: Number // 1 이상 99 이하의 자연수
-}
-```
-### Response
-```js
-{
-  success: Boolean,
-  data: {
-    cart: [
-      {
-        _id: ObjectId,
-        product: Objectid,
-        count: Number
-      }
-    ]
-  }
-}
-```
-
-## [PUT] /cart/:id
-회원ID와 장바구니 목록ID(itemId)로 특정 회원의 장바구니 목록 수정
-### Request Body
-```js
-{
-  product: ObjectId,
-  count: Number,
-  itemId: ObjectId
-}
-```
-### Response
-```js
-{
-  success: Boolean,
-  data: {
-    cart: [
-      {
-        _id: ObjectId,
-        product: Objectid,
-        count: Number
-      }
-    ]
-  }
-}
-```
-
-## [DELETE] /cart/:id
-회원ID와 장바구니 목록ID로 특정 회원의 장바구니 목록 삭제
-### Request Body
-DELETE 요청에 payload body를 보낼 때 상단의 API 호출 방법을 확인하시기 바랍니다.
-```js
-{
-  itemId: ObjectId
-}
-```
-### Response
-```js
-{
-  success: Boolean,
-  data: {
-    cart: [
-      {
-        _id: ObjectId,
-        product: Objectid,
-        count: Number
-      }
-    ]
+    _id: ObjectId,
+    productId: ObjectId,
+    userId: ObjectId,
+    content: String,
+    answer: String
   }
 }
 ```
@@ -721,24 +889,27 @@ DELETE 요청에 payload body를 보낼 때 상단의 API 호출 방법을 확�
 <br></br>
 
 # 7. 주문 정보
-## [GET] /order
+## [GET] /order?page=페이지&limit=최대목록개수
 모든 주문 정보 조회
 ### Response
 ```js
 {
   success: Boolean,
-  data: {
-    _id: ObjectId,
-    orderNumber: Number,
-    status: String,
-    productId: ObjectId,
-    userId: ObjectId,
-    count: Number,
-    cost: Number,
-    courier: String,
-    invoice: Number,
-    addressee: String
-  }
+  data: [
+    {
+      _id: ObjectId,
+      orderNumber: Number,
+      status: String,
+      user: {
+        _id: ObjectId,
+        userName: String
+      },
+      courier: String,
+      invoice: Number,
+      addressee: String,
+      createdAt: String
+    }
+  ]
 }
 ```
 
@@ -747,12 +918,11 @@ DELETE 요청에 payload body를 보낼 때 상단의 API 호출 방법을 확�
 ### Request Body
 ```js
 {
-  productId: ObjectId,
-  userId: ObjectId,
-  count: Number, // 1 이상 99 이하 자연수
-  cost: Number, // 0 이상 100,000,000 이하 자연수
-  courier: String, // CJ대한통운 | 롯데글로벌로지스 | 한진택배 | 우체국택배 | 로젠택배
-  addressee: String // 2 ~ 8자, 한글
+  product: ObjectId, // [필수]
+  user: ObjectId, // [필수]
+  count: Number, // [필수] 1 이상 99 이하 자연수
+  cost: Number, // [필수] 0 이상 100,000,000 이하 자연수
+  addressee: String // [필수] 2 ~ 8자, 한글
 }
 ```
 ### Response
@@ -763,13 +933,12 @@ DELETE 요청에 payload body를 보낼 때 상단의 API 호출 방법을 확�
     _id: ObjectId,
     orderNumber: Number,
     status: String,
-    productId: ObjectId,
-    userId: ObjectId,
+    product: ObjectId
+    user: ObjectId,
     count: Number,
     cost: Number,
-    courier: String,
-    invoice: Number,
-    addressee: String
+    addressee: String,
+    createdAt: String
   }
 }
 ```
@@ -784,44 +953,13 @@ DELETE 요청에 payload body를 보낼 때 상단의 API 호출 방법을 확�
     _id: ObjectId,
     orderNumber: Number,
     status: String,
-    count: Number,
-    cost: Number,
-    courier: String,
-    invoice: Number,
-    addressee: String,
-    product: {
-      _id: ObjectId,
-      productName: String,
-      price: Number,
-      discount: String,
-      stock: Number,
-      categories: String[],
-      description: String,
-      reviews: ObjectId[],
-      inquiries: ObjectId[]
-    },
     user: {
       _id: ObjectId,
-      userId: String,
-      password: String,
-      userName: String,
-      nickname: String,
-      phone: String,
-      email: String,
-      image: String,
-      money: Number,
-      cart: [
-        {
-          _id: ObjectId,
-          product: Objectid,
-          count: Number
-        }
-      ],
-      orders: ObjectId[],
-      reviews: ObjectId[],
-      inquiries: ObjectId[],
-      wishList: ObjectId[]
-    }
+      userName: String
+    },
+    courier: String,
+    invoice: Number,
+    addressee: String
   }
 }
 ```
@@ -845,10 +983,10 @@ DELETE 요청에 payload body를 보낼 때 상단의 API 호출 방법을 확�
     _id: ObjectId,
     orderNumber: Number,
     status: String,
-    productId: ObjectId,
-    userId: ObjectId,
-    count: Number,
-    cost: Number,
+    user: {
+      _id: ObjectId,
+      userName: String
+    },
     courier: String,
     invoice: Number,
     addressee: String
@@ -866,13 +1004,139 @@ DELETE 요청에 payload body를 보낼 때 상단의 API 호출 방법을 확�
     _id: ObjectId,
     orderNumber: Number,
     status: String,
-    productId: ObjectId,
-    userId: ObjectId,
-    count: Number,
-    cost: Number,
+    user: {
+      _id: ObjectId,
+      userName: String
+    },
     courier: String,
     invoice: Number,
     addressee: String
+  }
+}
+```
+
+<br></br>
+
+# 8. 장바구니 목록 정보
+## [GET] /cart
+모든 장바구니 목록 정보 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: [
+    {
+      _id: ObjectId,
+      user: ObjectId,
+      product: ObjectId,
+      count: Number,
+      createdAt: String
+    }
+  ]
+}
+```
+
+## [POST] /cart
+장바구니 목록 등록
+### Request Body
+```js
+{
+  user: ObjectId, // [필수]
+  product: ObjectId, // [필수]
+  count: Number, // [필수] 1 이상 99 이하 자연수
+}
+```
+### Response
+```js
+{
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    user: ObjectId,
+    product: ObjectId,
+    count: Number,
+    createdAt: String
+  }
+}
+```
+
+## [GET] /cart/:id
+장바구니 목록ID로 특정 장바구니 목록 정보 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    user: ObjectId,
+    product: {
+      _id: ObjectId,
+      productName: String,
+      option: String,
+      images: String[],
+      price: Number,
+      deliveryCharge: Number,
+      discountRate: Number,
+      categories: String[]
+    },
+    count: Number,
+    createdAt: String
+  }
+}
+```
+
+## [PUT] /cart/:id
+장바구니 목록ID로 특정 장바구니 목록 정보 수정
+### Request Body
+```js
+{
+  count: Number // 1 이상 99 이하 자연수
+}
+```
+### Response
+```js
+{
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    user: ObjectId,
+    product: {
+      _id: ObjectId,
+      productName: String,
+      option: String,
+      images: String[],
+      price: Number,
+      deliveryCharge: Number,
+      discountRate: Number,
+      categories: String[]
+    },
+    count: Number,
+    createdAt: String
+  }
+}
+```
+
+## [DELETE] /cart/:id
+장바구니 목록ID로 특정 장바구니 목록 정보 삭제
+### Response
+```js
+{
+  success: Boolean,
+  data: {
+    _id: ObjectId,
+    user: ObjectId,
+    product: {
+      _id: ObjectId,
+      productName: String,
+      option: String,
+      images: String[],
+      price: Number,
+      deliveryCharge: Number,
+      discountRate: Number,
+      categories: String[]
+    },
+    count: Number,
+    createdAt: String
   }
 }
 ```
