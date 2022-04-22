@@ -372,32 +372,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
     stock: Number,
     categories: String[],
     description: String,
-    reviews: [
-      {
-        _id: ObjectId,
-        user: {
-          _id: ObjectId,
-          nickname: String,
-          iamge: String
-        },
-        rating: Number,
-        content: String,
-        images: String[],
-        createdAt: String
-      }
-    ],
-    inquiries: [
-      {
-        _id: ObjectId,
-        user: {
-          _id: ObjectId,
-          nickname: String,
-          iamge: String
-        },
-        content: String,
-        answer: String
-      }
-    ],
     createdAt: String
   }
 }
@@ -458,6 +432,50 @@ api 함수 내부에서 axios를 사용하고 있습니다.
     description: String,
     createdAt: String
   }
+}
+```
+
+## [GET] /product/review/:id?page=페이지&limit=최대목록개수
+상품ID로 특정 상품의 리뷰 정보 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: [
+    {
+      _id: ObjectId,
+      user: {
+        _id: ObjectId,
+        nickname: String,
+        iamge: String
+      },
+      rating: Number,
+      content: String,
+      images: String[],
+      createdAt: String
+    }
+  ]
+}
+```
+
+## [GET] /product/inquiry/:id?page=페이지&limit=최대목록개수
+상품ID로 특정 상품의 문의 정보 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: [
+    {
+      _id: ObjectId,
+      user: {
+        _id: ObjectId,
+        nickname: String,
+        iamge: String
+      },
+      content: String,
+      answer: String
+    }
+  ]
 }
 ```
 
