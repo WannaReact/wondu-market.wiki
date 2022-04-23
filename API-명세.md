@@ -1158,3 +1158,29 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   }
 }
 ```
+
+<br></br>
+
+# 9. 페이지 정보
+## [GET] /myPage?id=회원ID
+구매확정되지 않은 주문 개수 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: Number
+}
+```
+
+## [GET] /sellerPage
+결제완료 상태의 주문 개수, 답변이 달리지 않은 문의 개수 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: {
+    order: Number,
+    inquiry: Number
+  }
+}
+```
