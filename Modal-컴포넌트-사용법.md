@@ -9,4 +9,6 @@ Modal을 사용할 컴포넌트에 isModal state를 하나 생성해주어야한
 * `children`: 모달창 Text 문구  (문구에서 줄바꿈은 `<br />`로 처리)
 
 
+const [isModal, setIsModal] = useState(false) 로 지정
+Modal을 띄우는 트리거가 될 요소에 클릭이벤트로 setIsModal(prev=>!prev) true값으로 전환
 
