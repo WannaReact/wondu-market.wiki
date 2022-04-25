@@ -276,7 +276,11 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   data: [
     {
       _id: ObjectId,
-      orderNumber: Number,
+      orderGroup: {
+        _id: ObjectId,
+        orderNumber: Number
+      },
+      user: ObjectId,
       status: String,
       product: {
         _id: ObjectId,
@@ -286,6 +290,8 @@ api 함수 내부에서 axios를 사용하고 있습니다.
       },
       count: Number,
       cost: Number,
+      courier: String,
+      invoice: Number,
       createdAt: String
     }
   ]
@@ -916,15 +922,15 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   data: [
     {
       _id: ObjectId,
-      orderNumber: Number,
-      status: String,
-      user: {
+      orderGroup: {
         _id: ObjectId,
-        userName: String
+        orderNumber: Number,
+        orderer: String,
+        addressee: String
       },
+      status: String,
       courier: String,
       invoice: Number,
-      addressee: String,
       createdAt: String
     }
   ]
@@ -936,11 +942,21 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ### Request Body
 ```js
 {
-  product: ObjectId, // [필수]
   user: ObjectId, // [필수]
-  count: Number, // [필수] 1 이상 99 이하 자연수
-  cost: Number, // [필수] 0 이상 100,000,000 이하 자연수
-  addressee: String // [필수] 2 ~ 8자, 한글
+  orderer: String, // [필수] 2 ~ 8자, 한글
+  addressee: String, // [필수] 2 ~ 8자, 한글
+  address: { // [필수]
+    postalCode: Number,
+    address1: String,
+    address2: String
+  },
+  products: [ // [필수]
+    {
+      product: ObjectId,
+      count: Number, // 1 이상 99 이하 자연수
+      cost: Number // 0 이상 100,000,000 이하 자연수
+    }
+  ]
 }
 ```
 ### Response
@@ -950,12 +966,24 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   data: {
     _id: ObjectId,
     orderNumber: Number,
-    status: String,
-    product: ObjectId
-    user: ObjectId,
-    count: Number,
-    cost: Number,
+    orderer: String,
     addressee: String,
+    address: {
+      postalCode: Number,
+      address1: String,
+      address2: String
+    },
+    deliveryCharge: Number,
+    orders: [
+      {
+        _id: ObjectId,
+        orderGroup: ObjectId,
+        status: String,
+        count: Number,
+        cost: Number,
+        createdAt: String
+      }
+    ],
     createdAt: String
   }
 }
@@ -969,15 +997,22 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   success: Boolean,
   data: {
     _id: ObjectId,
-    orderNumber: Number,
-    status: String,
-    user: {
+    orderGroup: {
       _id: ObjectId,
-      userName: String
+      orderNumber: Number,
+      orderer: String,
+      addressee: String,
+      address: {
+        postalCode: Number,
+        address1: String,
+        address2: String
+      },
+      deliveryCharge: Number
     },
+    status: String,
     courier: String,
     invoice: Number,
-    addressee: String
+    createdAt: String
   }
 }
 ```
@@ -999,15 +1034,22 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   success: Boolean,
   data: {
     _id: ObjectId,
-    orderNumber: Number,
-    status: String,
-    user: {
+    orderGroup: {
       _id: ObjectId,
-      userName: String
+      orderNumber: Number,
+      orderer: String,
+      addressee: String,
+      address: {
+        postalCode: Number,
+        address1: String,
+        address2: String
+      },
+      deliveryCharge: Number
     },
+    status: String,
     courier: String,
     invoice: Number,
-    addressee: String
+    createdAt: String
   }
 }
 ```
@@ -1020,15 +1062,22 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   success: Boolean,
   data: {
     _id: ObjectId,
-    orderNumber: Number,
-    status: String,
-    user: {
+    orderGroup: {
       _id: ObjectId,
-      userName: String
+      orderNumber: Number,
+      orderer: String,
+      addressee: String,
+      address: {
+        postalCode: Number,
+        address1: String,
+        address2: String
+      },
+      deliveryCharge: Number
     },
+    status: String,
     courier: String,
     invoice: Number,
-    addressee: String
+    createdAt: String
   }
 }
 ```
