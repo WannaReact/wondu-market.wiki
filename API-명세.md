@@ -267,6 +267,30 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 }
 ```
 
+## [GET] /user/inquiry/:id?page=페이지&limit=최대목록개수
+회원ID로 특정 회원이 작성한 문의 목록 조회
+### Response
+```js
+{
+  success: Boolean,
+  data: [
+    {
+      _id: ObjectId,
+      product: {
+        _id: ObjectId,
+        productName: String,
+        option: String,
+        images: String[]
+      },
+      user: ObjectId,
+      content: String,
+      answer: String,
+      createdAt: String
+    }
+  ]
+}
+```
+
 ## [GET] /user/order/:id?page=페이지&limit=최대목록개수
 회원ID로 특정 회원의 주문 목록 조회
 ### Response
@@ -1217,7 +1241,9 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ```js
 {
   success: Boolean,
-  data: Number
+  data: {
+    order: Number
+  }
 }
 ```
 
