@@ -218,7 +218,7 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 }
 ```
 
-## [GET] /user/cart/:id?page=페이지&limit=최대목록개수
+## [GET] /user/cart/:id
 회원ID로 특정 회원의 장바구니 목록 조회
 ### Response
 ```js
@@ -233,7 +233,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
         option: String,
         images: String[],
         price: Number,
-        deliveryCharge: Number,
         discountRate: Number,
         categories: String[]
       },
@@ -249,21 +248,24 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ```js
 {
   success: Boolean,
-  data: [
-    {
-      _id: ObjectId,
-      product: {
+  data: {
+    reviews: [
+      {
         _id: ObjectId,
-        productName: String,
-        option: String,
-        images: String[]
-      },
-      rating: Number,
-      content: String,
-      images: String[],
-      createdAt: String
-    }
-  ]
+        product: {
+          _id: ObjectId,
+          productName: String,
+          option: String,
+          images: String[]
+        },
+        rating: Number,
+        content: String,
+        images: String[],
+        createdAt: String
+      }
+    ],
+    totalCount: Number
+  }
 }
 ```
 
@@ -273,21 +275,24 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ```js
 {
   success: Boolean,
-  data: [
-    {
-      _id: ObjectId,
-      product: {
+  data: {
+    inquiries: [
+      {
         _id: ObjectId,
-        productName: String,
-        option: String,
-        images: String[]
-      },
-      user: ObjectId,
-      content: String,
-      answer: String,
-      createdAt: String
-    }
-  ]
+        product: {
+          _id: ObjectId,
+          productName: String,
+          option: String,
+          images: String[]
+        },
+        user: ObjectId,
+        content: String,
+        answer: String,
+        createdAt: String
+      }
+    ],
+    totalCount: Number
+  }
 }
 ```
 
@@ -297,28 +302,31 @@ api 함수 내부에서 axios를 사용하고 있습니다.
 ```js
 {
   success: Boolean,
-  data: [
-    {
-      _id: ObjectId,
-      orderGroup: {
+  data: {
+    orders: [
+      {
         _id: ObjectId,
-        orderNumber: Number
-      },
-      user: ObjectId,
-      status: String,
-      product: {
-        _id: ObjectId,
-        productName: String,
-        option: String,
-        images: String[]
-      },
-      count: Number,
-      cost: Number,
-      courier: String,
-      invoice: Number,
-      createdAt: String
-    }
-  ]
+        orderGroup: {
+          _id: ObjectId,
+          orderNumber: Number
+        },
+        user: ObjectId,
+        status: String,
+        product: {
+          _id: ObjectId,
+          productName: String,
+          option: String,
+          images: String[]
+        },
+        count: Number,
+        cost: Number,
+        courier: String,
+        invoice: Number,
+        createdAt: String
+      }
+    ],
+    totalCount: Number
+  }
 }
 ```
 
@@ -338,7 +346,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
       option: String,
       images: String[],
       price: Number,
-      deliveryCharge: Number,
       discountRate: Number,
       stock: Number,
       categories: String[],
@@ -358,7 +365,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   option: String, // [필수] 20자 이하
   images: String[],
   price: Number, // [필수] 0 ~ 100,000,000 정수
-  deliveryCharge: Number, // [필수] 0 ~ 99,999 정수
   discountRate: Number, // [필수] 0 ~ 100 정수
   stock: Number, // [필수] 0 ~ 100,000,000 정수
   categories: String[], // [필수] CATEGORY_ENUM 문자열, 1개 이상
@@ -375,7 +381,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
     option: String,
     images: String[],
     price: Number,
-    deliveryCharge: Number,
     discountRate: Number,
     stock: Number,
     categories: String[],
@@ -397,7 +402,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
     option: String,
     images: String[],
     price: Number,
-    deliveryCharge: Number,
     discountRate: Number,
     stock: Number,
     categories: String[],
@@ -416,7 +420,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   option: String, // [필수] 20자 이하
   images: String[],
   price: Number, // [필수] 0 ~ 100,000,000 정수
-  deliveryCharge: Number, // [필수] 0 ~ 99,999 정수
   discountRate: Number, // [필수] 0 ~ 100 정수
   stock: Number, // [필수] 0 ~ 100,000,000 정수
   categories: String[], // [필수] CATEGORY_ENUM 문자열, 1개 이상
@@ -433,7 +436,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
     option: String,
     images: String[],
     price: Number,
-    deliveryCharge: Number,
     discountRate: Number,
     stock: Number,
     categories: String[],
@@ -455,7 +457,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
     option: String,
     images: String[],
     price: Number,
-    deliveryCharge: Number,
     discountRate: Number,
     stock: Number,
     categories: String[],
@@ -997,7 +998,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
       address1: String,
       address2: String
     },
-    deliveryCharge: Number,
     orders: [
       {
         _id: ObjectId,
@@ -1031,7 +1031,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
         address1: String,
         address2: String
       },
-      deliveryCharge: Number
     },
     status: String,
     courier: String,
@@ -1068,7 +1067,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
         address1: String,
         address2: String
       },
-      deliveryCharge: Number
     },
     status: String,
     courier: String,
@@ -1086,8 +1084,10 @@ api 함수 내부에서 axios를 사용하고 있습니다.
   success: Boolean,
   data: {
     _id: ObjectId,
+    product: ObjectId,
     orderGroup: {
       _id: ObjectId,
+      user: ObjectId,
       orderNumber: Number,
       orderer: String,
       addressee: String,
@@ -1096,8 +1096,8 @@ api 함수 내부에서 axios를 사용하고 있습니다.
         address1: String,
         address2: String
       },
-      deliveryCharge: Number
     },
+    cost: Number,
     status: String,
     courier: String,
     invoice: Number,
@@ -1166,7 +1166,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
       option: String,
       images: String[],
       price: Number,
-      deliveryCharge: Number,
       discountRate: Number,
       categories: String[]
     },
@@ -1197,7 +1196,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
       option: String,
       images: String[],
       price: Number,
-      deliveryCharge: Number,
       discountRate: Number,
       categories: String[]
     },
@@ -1222,7 +1220,6 @@ api 함수 내부에서 axios를 사용하고 있습니다.
       option: String,
       images: String[],
       price: Number,
-      deliveryCharge: Number,
       discountRate: Number,
       categories: String[]
     },
